@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Monedita</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1114" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Monedita">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F5F7;--surf:#fff;--ink:#14161B;--mut:#6A7080;--line:#E3E5EA;--acc:#B7791F;--heat:183,121,31;--ok:#1B7F4B;--warn:#C0392B;
+  --ease:cubic-bezier(.23,1,.32,1);--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);
+}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1114;--surf:#17191E;--ink:#ECEDEF;--mut:#8D93A0;--line:#262A31;--acc:#E0A94A;--heat:224,169,74;--ok:#5FD39A;--warn:#F0766A;color-scheme:dark}}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);min-height:100dvh;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;border:0;background:none;padding:0}
+input{font-size:16px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+.wrap{max-width:720px;margin:0 auto;padding:14px 20px calc(96px + env(safe-area-inset-bottom,0px))}
+header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 18px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:18px;letter-spacing:-.01em}
+.logo svg{color:var(--ink)}
+.ghost{padding:8px 13px;border:1px solid var(--line);border-radius:999px;color:var(--mut);font-size:13.5px;font-weight:500;transition:transform 120ms var(--ease),background 120ms}
+.ghost:active{transform:scale(.97);background:var(--surf)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.nav .c{text-align:center;flex:1}
+.nav h1{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.nav span{color:var(--mut);font-size:13px}
+.arr{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--mut);transition:transform 120ms var(--ease),background 120ms}
+.arr:active{transform:scale(.92);background:var(--surf)}
+.big{font:300 clamp(46px,13vw,68px)/1 var(--sans);letter-spacing:-.035em;margin:2px 0 6px}
+.big.neg{color:var(--warn)}
+.note{color:var(--mut);font-size:13.5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.card h2{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--mut)}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);background:var(--bg);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{padding:9px;border-radius:10px;font-weight:500;color:var(--mut);transition:background 150ms,color 150ms}
+.seg button[aria-pressed=true]{background:var(--surf);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:0;transition:border-color 150ms}
+input:focus{border-color:var(--acc)}
+input[type=date]{-webkit-appearance:none;appearance:none;min-height:50px}
+.f2{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+label{display:block;color:var(--mut);font-size:12.5px;margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--mut);transition:background 120ms,color 120ms,border-color 120ms,transform 120ms var(--ease)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btns{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;padding:14px;border-radius:12px;font-weight:600;background:var(--bg);color:var(--ink);transition:transform 120ms var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.del{flex:0 0 auto;color:var(--warn);padding:14px 16px}
+.item{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border-top:1px solid var(--line);text-align:left}
+.item:first-child{border-top:0}
+.item .nm{flex:1;min-width:0}
+.item b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item small{color:var(--mut);font-size:12.5px}
+.item .am{font-weight:600;white-space:nowrap}
+.ok{color:var(--ok)}
+.empty{padding:18px 0 6px;color:var(--mut);font-size:14px}
+.meter{height:4px;border-radius:2px;background:var(--line);margin:14px 0 8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc);border-radius:2px;transition:width 400ms var(--ease)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.wd{text-align:center;color:var(--mut);font-size:12px}
+.cd{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:500;font-size:13.5px;min-width:0;transition:transform 120ms var(--ease)}
+.cd:active{transform:scale(.94)}
+.cd small{font-size:10px;font-weight:500;color:var(--mut);min-height:12px}
+.cd.miss{border-style:dashed}
+.cd.fut{opacity:.4}
+.cd.today{box-shadow:0 0 0 1.5px var(--acc)}
+.cd.sel{border-color:var(--ink)}
+.crow{padding:11px 0;border-top:1px solid var(--line)}
+.crow:first-of-type{border-top:0}
+.crow .row b{font-weight:500}
+.crow .row span{font-weight:600}
+.cb{height:4px;border-radius:2px;background:var(--line);margin:7px 0 4px;overflow:hidden}
+.cb i{display:block;height:100%;background:var(--acc);border-radius:2px}
+.crow small{color:var(--mut);font-size:12.5px}
+.tot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.tot small{display:block;color:var(--mut);font-size:12.5px}
+.tot b{font-size:15px;font-weight:600}
+.ys{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
+.ym{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:12px}
+.yh{display:flex;justify-content:space-between;align-items:baseline;width:100%;margin-bottom:9px;text-align:left}
+.yh b{font-weight:600}.yh span{color:var(--mut);font-size:12px}
+.mini{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.mc{aspect-ratio:1;border-radius:4px;border:1px solid var(--line);padding:0}
+.mc.today{box-shadow:0 0 0 1.5px var(--acc)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:0 20px calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.tabs div{pointer-events:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:min(360px,100%);background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.tabs button{padding:11px 0;border-radius:999px;font-weight:500;color:var(--mut);transition:background 150ms,color 150ms}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+dialog{max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:22px;padding:22px;width:min(380px,calc(100vw - 24px));margin:auto;animation:pop 200ms var(--ease)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog h3{margin:0 0 4px;font-size:18px;font-weight:600}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.sr{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.sr:first-child{border-top:0}.sr span{color:var(--mut)}.sr b{font-weight:600}.sr.sub span{padding-left:14px;font-size:13.5px}.sr.sub b{font-weight:500}.sr.pos b{color:var(--ok)}.sr.neg b{color:var(--warn)}.sr.bal{margin-top:4px;border-top:1px solid var(--ink)}.sr.bal span{color:var(--ink);font-weight:600}
+.pv p{margin:10px 0;font-size:14px;color:var(--mut)}.pv b{color:var(--ink);font-weight:600}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;pointer-events:none;transition:opacity 200ms,transform 200ms var(--ease);z-index:20;font-size:14px;font-weight:500}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="42"/><path d="M67.2 38A21 21 0 1 0 71 50H47M25 46.5H36M25 51.5H36"/></svg>Monedita</div>
+    <div class="row" style="gap:8px"><button class="ghost" id="install" hidden>Instalar</button><button class="ghost" id="goToday">Ir a hoy</button></div>
+  </header>
+
+  <div class="nav">
+    <button class="arr" id="prev" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="c"><h1 id="navT"></h1><span id="navS"></span></div>
+    <button class="arr" id="next" aria-label="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <!-- DÍA -->
+  <main id="v-day">
+    <div class="note">Gastado en el día</div>
+    <div class="big" id="dAmt"></div>
+    <div class="row"><span class="note" id="dNote"></span><button class="ghost" id="zero" hidden></button></div>
+
+    <section class="card" id="form">
+      <div class="seg" id="fKind"><button type="button" data-k="gasto" aria-pressed="true">Gasto</button><button type="button" data-k="ing" aria-pressed="false">Ingreso</button></div>
+      <div class="f2">
+        <input id="name" autocomplete="off" maxlength="40" placeholder="Nombre del gasto" aria-label="Nombre o descripción">
+        <input id="amt" inputmode="numeric" autocomplete="off" placeholder="Monto en Gs" aria-label="Monto en guaraníes">
+      </div>
+      <div id="fDate" hidden><label for="date">Fecha</label><input id="date" type="date"></div>
+      <div class="chips" id="chips" aria-label="Categoría"></div>
+      <div class="btns">
+        <button class="btn del" id="del" type="button" hidden>Eliminar</button>
+        <button class="btn" id="cancel" type="button" hidden>Cancelar</button>
+        <button class="btn pri" id="save" type="button">Anotar</button>
+      </div>
+    </section>
+
+    <section class="card"><h2>Resumen del día</h2><div id="dSum"></div></section>
+    <section class="card"><h2 id="lTitle">Movimientos del día</h2><div id="list"></div></section>
+  </main>
+
+  <!-- MES -->
+  <main id="v-month" hidden>
+    <div class="note">Saldo al cierre del mes</div>
+    <div class="big" id="mBal"></div>
+    <div class="row"><span class="note" id="mNet"></span><button class="ghost" id="incBtn">Sueldo de referencia</button></div>
+    <div class="meter" aria-hidden="true"><i id="mMeter"></i></div>
+    <div class="note" id="mPct"></div>
+
+    <section class="card"><h2>Resumen del mes</h2><div id="mSum"></div></section>
+    <section class="card"><h2>Día por día</h2><div class="cal" id="mCal"></div><div class="note" id="mCalNote" style="margin-top:10px"></div></section>
+    <section class="card"><h2>Dónde se va tu plata</h2><div id="cats"></div></section>
+    <section class="card" id="incCard" hidden><h2>Ingresos del mes</h2><div id="incList"></div></section>
+    <section class="card" id="sinDia" hidden><h2>Sin día asignado</h2><div id="sinList"></div></section>
+  </main>
+
+  <!-- AÑO -->
+  <main id="v-year" hidden>
+    <section class="card" style="margin-top:0"><h2>Resumen del año</h2><div id="ySum"></div></section>
+    <div class="ys" id="ys"></div>
+    <div class="row" style="margin-top:18px;justify-content:flex-start;flex-wrap:wrap">
+      <button class="ghost" id="exp">Guardar copia</button>
+      <button class="ghost" id="imp">Cargar copia</button>
+      <button class="ghost" id="priv">Privacidad y datos</button>
+      <input type="file" id="file" accept="application/json" hidden>
+    </div>
+  </main>
+</div>
+
+<nav class="tabs" aria-label="Vistas"><div role="tablist">
+  <button role="tab" id="t-day" data-v="day" aria-selected="true">Día</button>
+  <button role="tab" id="t-month" data-v="month" aria-selected="false">Mes</button>
+  <button role="tab" id="t-year" data-v="year" aria-selected="false">Año</button>
+</div></nav>
+
+<dialog id="incDlg">
+  <h3 id="incT">Ingreso del mes</h3>
+  <label for="incAmt">Sueldo mensual de referencia en guaraníes</label>
+  <input id="incAmt" inputmode="numeric" autocomplete="off" placeholder="0">
+  <div class="note" style="margin-top:8px">Solo sirve para planificar: no se suma a tu saldo. Cuando cobres, registralo como ingreso con categoría “Sueldo”.</div>
+  <div class="btns"><button class="btn" id="incNo" type="button">Cancelar</button><button class="btn pri" id="incOk" type="button">Guardar</button></div>
+</dialog>
+<dialog id="privDlg">
+  <h3>Tus datos y tu privacidad</h3>
+  <div class="pv">
+    <p><b>Todo queda en este dispositivo.</b> Monedita guarda tus gastos e ingresos dentro del navegador. No tiene cuentas ni servidor, y esta versión no envía tus datos a nadie.</p>
+    <p><b>Si se borran, se pierden.</b> Borrar los datos del navegador, o en algunos casos desinstalar la app, elimina todo y no se puede recuperar. Guardá una copia seguido en Año, “Guardar copia”.</p>
+    <p><b>La copia no está cifrada.</b> Quien tenga ese archivo puede leerlo. Guardalo en un lugar privado.</p>
+    <p><b>No hay bloqueo.</b> Si alguien usa tu dispositivo desbloqueado, puede abrir la app.</p>
+    <p>Al abrirla se cargan las fuentes desde Google Fonts, que puede ver tu dirección IP, pero no tus datos.</p>
+  </div>
+  <div class="btns"><button class="btn del" id="wipe" type="button">Borrar todos mis datos</button><button class="btn pri" id="privOk" type="button">Entendido</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
